@@ -3,6 +3,7 @@
   "title": "Master's Student in Industrial Engineering & Management | Yuan Ze University",
   "location": "Taoyuan, Taiwan",
   "bio": "Information Technology graduate, currently a first-year Master's student in Industrial Engineering and Management at Yuan Ze University. Experienced in manufacturing and equipment purchasing (Foxconn). ",
+  "portrait": "/static/images/certs/portrait.jpg",
 
   "education": [
     {
@@ -55,13 +56,7 @@
     "Supply Chain",
     "Excel/VBA"
   ],
-  "languages": [
-    "Vietnamese: Native",
-    "English: TOEIC 915",
-    "Chinese: B1 (TOCFL)",
-    "French: 3 years TCF B2",
-    "Korean: 2+ years TOPIK 4"
-  ],
+  "languages": ["Vietnamese", "English", "Chinese", "French", "Korean"],
   "interests": [
     "Industrial Engineering",
     "Data Analysis",
@@ -111,6 +106,7 @@
       "title": "Mandarin Hanzi Practice: 默写 (mòxiě)",
       "date": "Nov 24, 2026",
       "text": "Tập viết chữ Hán từ trí nhớ cho lớp 華語三. Nhìn mặt chữ thì nhận ra ngay mà lúc tự đặt bút viết mới thấy hay quên nét.",
+      "tag": ["Chinese"],
       "images": [
         "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=700",
         "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=700"
@@ -120,6 +116,7 @@
       "title": "15-minute Daily French Revival",
       "date": "Oct 15, 2026",
       "text": "Đọc tin ngắn và nghe podcast tiếng Pháp mỗi ngày để gọi lại vốn TCF B2 từ hồi cấp 3.",
+      "tag": ["French"],
       "images": [
         "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=700"
       ]

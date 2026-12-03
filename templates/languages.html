@@ -141,131 +141,49 @@
 
         <!-- ================= CỘT 2: POSTS ================= -->
         <section id="postsContainer" class="lg:col-span-6 flex flex-col gap-8">
+          {% for post in profile.language_posts %}
           <!-- Post Chinese -->
           <article
-            data-lang="chinese"
+            data-lang="{{ post.tag[0] }}"
             class="post-card border border-[#212121] bg-white p-6 shadow-sm"
           >
             <div class="flex items-center justify-between gap-2 mb-3">
               <span
                 class="px-2.5 py-0.5 bg-[#E8DFC5] border border-[#D1C7AB] rounded-md text-xs font-semibold"
               >
-                #Chinese
+                # {{ post.tag[0] }}
               </span>
               <span
                 class="text-xs font-bold uppercase tracking-wider text-gray-500"
-                >Nov 24, 2026</span
+                >{{ post.date }}</span
               >
             </div>
             <h3
               class="text-xl font-semibold text-gray-900 mb-3 pb-3 border-b border-gray-200"
             >
-              Mandarin Hanzi Practice: 默写 (mòxiě)
+              {{ post.title }}
             </h3>
-            <p class="text-gray-800 leading-relaxed mb-5">
-              Luyện tập viết chữ Hán từ trí nhớ cho lớp 華語三. Nhìn mặt chữ thì
-              nhận ra ngay mà lúc tự đặt bút viết lại mới thấy dễ quên nét.
-            </p>
+            <p class="text-gray-800 leading-relaxed mb-5"> {{ post.text }} </p>
             <div class="grid grid-cols-2 gap-3">
+              {% for image in post.images %}
               <div
                 class="border border-[#212121] overflow-hidden bg-gray-100 cursor-pointer group"
                 onclick="
                   openLightbox(
-                    'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=700',
+                    '{{ image }}',
                   )
                 "
               >
                 <img
-                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=700"
+                  src="{{ image }}"
                   alt="Sample 1"
                   class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <div
-                class="border border-[#212121] overflow-hidden bg-gray-100 cursor-pointer group"
-                onclick="
-                  openLightbox(
-                    'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=700',
-                  )
-                "
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=700"
-                  alt="Sample 2"
-                  class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
+              {% endfor %}
             </div>
           </article>
-
-          <!-- Post French -->
-          <article
-            data-lang="french"
-            class="post-card border border-[#212121] bg-white p-6 shadow-sm"
-          >
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span
-                class="px-2.5 py-0.5 bg-[#E8DFC5] border border-[#D1C7AB] rounded-md text-xs font-semibold"
-              >
-                #French
-              </span>
-              <span
-                class="text-xs font-bold uppercase tracking-wider text-gray-500"
-                >Oct 15, 2026</span
-              >
-            </div>
-            <h3
-              class="text-xl font-semibold text-gray-900 mb-3 pb-3 border-b border-gray-200"
-            >
-              15-Minute Daily French Revival
-            </h3>
-            <p class="text-gray-800 leading-relaxed mb-5">
-              Dành 15-20 phút mỗi ngày đọc và nghe tiếng Pháp để giữ lại vốn TCF
-              B2 từ hồi cấp 3.
-            </p>
-            <div class="grid grid-cols-1 gap-3">
-              <div
-                class="border border-[#212121] overflow-hidden bg-gray-100 cursor-pointer group"
-                onclick="
-                  openLightbox(
-                    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=700',
-                  )
-                "
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=700"
-                  alt="Sample 3"
-                  class="w-full max-h-[420px] object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-            </div>
-          </article>
-
-          <!-- Post Korean -->
-          <article
-            data-lang="korean"
-            class="post-card border border-[#212121] bg-white p-6 shadow-sm"
-          >
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span
-                class="px-2.5 py-0.5 bg-[#E8DFC5] border border-[#D1C7AB] rounded-md text-xs font-semibold"
-              >
-                #Korean
-              </span>
-              <span
-                class="text-xs font-bold uppercase tracking-wider text-gray-500"
-                >Sep 28, 2026</span
-              >
-            </div>
-            <h3
-              class="text-xl font-semibold text-gray-900 mb-3 pb-3 border-b border-gray-200"
-            >
-              Hangul & Basic Sentence Patterns
-            </h3>
-            <p class="text-gray-800 leading-relaxed">
-              Ghi chú nhanh vài mẫu câu cơ bản và từ vựng đời sống tiếng Hàn.
-            </p>
-          </article>
+          {% endfor %}
 
           <!-- Thông báo khi không có bài thuộc ngôn ngữ được chọn -->
           <p

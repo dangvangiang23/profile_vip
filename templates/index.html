@@ -141,7 +141,7 @@
             class="lg:w-2/5 border-t lg:border-t-0 lg:border-l border-[#212121] flex items-center justify-center bg-white"
           >
             <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkfkniYeDzmiNLLMY6I_TJ9_8Q8L2Ab5Mi8uvVE1G9Xw&s=10"
+              src="{{ profile.portrait }}"
               alt="Profile Picture"
               class="w-full h-full object-contain min-h-[120px]"
             />
@@ -289,7 +289,7 @@
           </ul>
         </details>
 
-        <!-- 4. SKILLS & LANGUAGES -->
+        <!-- 4. SKILLS & LANGUAGES (Gọn diện tích, không khung viền từng mục) -->
         <details id="skills" class="mb-20 group" open>
           <summary
             class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121] list-none select-none"
@@ -311,40 +311,87 @@
               ></path>
             </svg>
           </summary>
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6 border border-[#212121] p-8"
-          >
-            <div>
-              <h3
-                class="text-xl font-semibold mb-4 text-gray-900 border-b border-gray-300 pb-2"
-                >🛠️ Professional Skills</h3
-              >
-              <ul class="list-disc list-inside space-y-2 text-gray-700">
-                {% for skill in profile.skills %}
-                <li>{{ skill }}</li>
-                {% endfor %}
-              </ul>
-            </div>
-            <div>
+
+          <div class="mt-6 border border-[#212121] divide-y divide-[#212121]">
+            <!-- Hàng 1: Languages -->
+            <div
+              class="px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+            >
               <a
                 href="/languages"
-                class="group inline-flex items-center gap-2 text-xl font-semibold mb-4 text-gray-900 border-b border-gray-300 pb-2 hover:text-gray-600 transition"
+                class="group inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0 hover:opacity-60 transition"
               >
-                <span>🌐 Languages</span>
-                <span
-                  class="text-sm transition-transform group-hover:translate-x-1"
-                  >→</span
+                <span>Languages</span>
+                <span class="transition-transform group-hover:translate-x-1"
+                  >↗</span
                 >
               </a>
-              <ul class="list-disc list-inside space-y-2 text-gray-700">
+              <div
+                class="flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-800 leading-relaxed"
+              >
                 {% for lang in profile.languages %}
-                <li>{{ lang }}</li>
+                <span>{{ lang }}</span>
                 {% endfor %}
-              </ul>
+              </div>
+            </div>
+
+            <!-- Hàng 2: Professional Skills
+            <div
+              class="px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+            >
+              <h3
+                class="text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0"
+              >
+                Professional Skills
+              </h3>
+              <p class="text-base text-gray-800 leading-relaxed">
+                {{ profile.skills | join(' • ') }}
+              </p>
+            </div> -->
+
+            <!-- Hàng 3: Sports -->
+            <div
+              class="px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+            >
+              <h3
+                class="text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0"
+              >
+                Sports
+              </h3>
+
+              <div
+                class="flex flex-wrap items-center gap-x-6 gap-y-2 text-base text-gray-800 leading-relaxed"
+              >
+                <div class="relative inline-block">
+                  <span
+                    class="group/badminton inline-block border-b border-dashed border-[#212121] pb-0.5 cursor-pointer"
+                  >
+                    🏸 Badminton
+
+                    <!-- Tự co giãn độ dài theo số lượng ảnh -->
+                    <div
+                      class="hidden group-hover/badminton:inline-flex items-center gap-3 p-3.5 border border-[#212121] bg-[#F5EFE6] shadow-2xl absolute bottom-full left-0 sm:-left-64 mb-3 z-30 w-max max-w-[90vw] overflow-x-auto cursor-default"
+                    >
+                      <img
+                        src="/static/images/sports/badminton_1.jpg"
+                        alt="Badminton 1"
+                        class="w-48 h-48 shrink-0 object-cover border border-[#212121]"
+                      />
+                      <img
+                        src="/static/images/sports/badminton_2.jpg"
+                        alt="Badminton 2"
+                        class="w-48 h-48 shrink-0 object-cover border border-[#212121]"
+                      />
+                      <!-- Thêm hoặc xóa thẻ <img> tùy ý, khung sẽ tự co giãn theo -->
+                    </div>
+                  </span>
+                </div>
+
+                <span>🏓 Table Tennis</span>
+              </div>
             </div>
           </div>
         </details>
-
         <div class="h-20"></div>
       </div>
     </main>
