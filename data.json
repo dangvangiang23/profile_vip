@@ -31,7 +31,7 @@
       "title": "Project Manager",
       "company": "Fukang - Foxconn",
       "year": "6/2025- 8/2025",
-      "desc": "Cooperate with different departments to manage and implement projects, ensuring timely delivery and quality standards - Internship "
+      "desc": "Cooperate with different departments to manage and implement projects, ensuring timely delivery and quality standards - Probation  "
     },
     {
       "title": "Software Engineer",
@@ -86,19 +86,24 @@
   ],
   "certificates": [
     {
-      "name": "TOEIC 915",
-      "year": "2024 - 2026",
-      "image": "https://images.unsplash.com/photo-1589330694653-ded6df03f754?auto=format&fit=crop&q=80&w=500"
+      "name": "English - TOEIC 915",
+      "year": "2026 - 2028",
+      "image": "/static/images/certs/toeic_cert.jpeg"
     },
     {
-      "name": "TOCFL Band B1",
-      "year": "2026",
-      "image": "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&q=80&w=500"
+      "name": "Mandarin - TOCFL Band B1",
+      "year": "2026-2008",
+      "image": "/static/images/certs/tocfl_cert.jpeg"
     },
     {
-      "name": "TCF B2",
-      "year": "2021",
-      "image": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80&w=500"
+      "name": "Korean - TOPIK 4",
+      "year": "2024-2026",
+      "image": "/static/images/certs/korean_cert.jpeg"
+    },
+    {
+      "name": "French - TCF B2",
+      "year": "2020-2022",
+      "image": "/static/images/certs/french_cert.jpeg"
     }
   ],
   "language_posts": [
