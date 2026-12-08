@@ -43,7 +43,8 @@
   ],
   "research": [
     {
-      "title": "A Data-Driven Optimization Framework for Academic Course Scheduling and Graduation Planning - Liang Y.-C., Thao P.D., Chalutong M., Dang V.G.",
+      "title": "A Data-Driven Optimization Framework for Academic Course Scheduling and Graduation Planning",
+      "authors": "Liang Y.-C.*, Thao P.D., Chalutong M., Dang V.G.",
       "company": "0306 - Conference paper CIIE 2026 - Tsing Hua University, XinZhu, Taiwan",
       "year": "2026/11/14",
       "desc": ""
@@ -103,9 +104,9 @@
   ],
   "language_posts": [
     {
-      "title": "Mandarin Hanzi Practice: 默写 (mòxiě)",
+      "title": "Mandarin Hanzi Practice: 默寫",
       "date": "Nov 24, 2026",
-      "text": "Tập viết chữ Hán từ trí nhớ cho lớp 華語三. Nhìn mặt chữ thì nhận ra ngay mà lúc tự đặt bút viết mới thấy hay quên nét.",
+      "text": "你好, 我喜歡台灣！",
       "tag": ["Chinese"],
       "images": [
         "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=700",
@@ -115,7 +116,7 @@
     {
       "title": "15-minute Daily French Revival",
       "date": "Oct 15, 2026",
-      "text": "Đọc tin ngắn và nghe podcast tiếng Pháp mỗi ngày để gọi lại vốn TCF B2 từ hồi cấp 3.",
+      "text": "Bonjour! J'aime la france et la culture française. C'est un plaisir de pratiquer cette belle langue chaque jour.",
       "tag": ["French"],
       "images": [
         "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=700"
@@ -151,6 +152,30 @@
       "items": [
         { "name": "Duolingo Indonesian Notes", "url": "#" },
         { "name": "Basic Conversational Phrases", "url": "#" }
+      ]
+    }
+  ],
+  "other_images": [
+    {
+      "sport_name": "Badminton",
+      "images": [
+        {
+          "name": "Badminton award",
+          "url": "/static/images/img1.jpg"
+        },
+        {
+          "name": "Badminton with friends",
+          "url": "/static/images/img2.jpg"
+        }
+      ]
+    },
+    {
+      "sport_name": "Table Tennis",
+      "images": [
+        {
+          "name": "Table Tennis award",
+          "url": "/static/images/table tennis.png"
+        }
       ]
     }
   ]

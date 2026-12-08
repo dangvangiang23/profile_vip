@@ -7,6 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         font-family: "Plus Jakarta Sans", sans-serif;
       }
@@ -15,15 +18,16 @@
       }
     </style>
   </head>
-  <body class="bg-[#F5EFE6] text-[#212121] overflow-hidden">
+  <body class="bg-[#F5EFE6] text-[#212121] min-h-screen overflow-x-hidden">
     <!-- Fixed Menu Button -->
     <button
       id="menuBtn"
-      class="fixed top-6 left-6 z-50 p-2 text-[#212121] hover:text-gray-500 transition focus:outline-none"
+      class="fixed top-6 left-6 z-50 p-2.5 bg-[#F5EFE6]/90 backdrop-blur border border-[#212121]/20 rounded-full text-[#212121] hover:bg-[#eae3d7] transition focus:outline-none"
+      aria-label="Toggle Menu"
     >
       <svg
         id="iconOpen"
-        class="w-8 h-8 transition-transform duration-300"
+        class="w-6 h-6 transition-transform duration-300"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -37,7 +41,7 @@
       </svg>
       <svg
         id="iconClose"
-        class="w-8 h-8 hidden transition-transform duration-300"
+        class="w-6 h-6 hidden transition-transform duration-300"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -65,10 +69,11 @@
       <div class="p-10 pt-24 flex flex-col gap-6 h-full">
         <h2
           class="text-xl font-bold tracking-widest uppercase mb-2 border-b border-[#212121] pb-4"
-          >Navigation</h2
         >
+          Navigation
+        </h2>
         <a
-          href="#"
+          href="#about"
           class="nav-link font-semibold text-sm tracking-wider uppercase hover:text-gray-500 transition"
           >About</a
         >
@@ -95,305 +100,359 @@
       </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="h-screen overflow-y-auto w-full transition-all duration-300">
-      <div class="p-8 pt-24 md:p-16 md:pt-24 max-w-5xl mx-auto">
-        <!-- Section: Info + Image (Đã mở rộng ra toàn màn hình thoáng hơn) -->
-        <div
-          class="border border-[#212121] flex flex-col lg:flex-row max-w-7xl mx-auto mb-16"
-        >
-          <div
-            class="p-10 lg:p-16 lg:w-3/5 flex flex-col justify-center bg-[#F5EFE6]"
+    <!-- Main Content: Rộng rãi, thoáng, tăng khoảng cách giữa các section -->
+    <main class="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-24 pb-24">
+      <!-- HERO / ABOUT -->
+      <section
+        id="about"
+        class="mb-20 pb-14 border-b border-[#212121]/20 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-16"
+      >
+        <div class="lg:w-3/5 flex flex-col justify-center">
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#212121] mb-4"
           >
-            <h1 class="text-4xl lg:text-5xl font-medium tracking-tight mb-4"
-              >{{ profile.name }}</h1
-            >
-            <p
-              class="text-sm font-bold text-gray-600 mb-6 uppercase tracking-wide"
-              >📍 {{ profile.location }}</p
-            >
-            <p class="text-lg leading-relaxed text-gray-800 mb-8"
-              >{{ profile.bio }}</p
-            >
+            {{ profile.name }}
+          </h1>
+          <p
+            class="text-xs sm:text-sm font-bold text-gray-600 mb-6 uppercase tracking-widest"
+          >
+            📍 {{ profile.location }}
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-gray-800 mb-8">
+            {{ profile.bio }}
+          </p>
 
-            <!-- Keyword Boxes -->
-            <div class="flex flex-wrap gap-3 mb-8">
-              {% for interests in profile.interests %}
-              <span
-                class="px-4 py-2 bg-[#E8DFC5] border border-[#D1C7AB] rounded-full text-sm font-medium text-gray-800 shadow-sm transition-transform hover:scale-105 cursor-default"
-              >
-                {{ interests }}
-              </span>
-              {% endfor %}
-            </div>
-
-            <div class="flex gap-6 items-center mt-auto">
-              <span class="font-medium text-sm tracking-wide"
-                >@dangvangiang</span
-              >
-              <span class="text-xl cursor-pointer hover:opacity-70">📷</span>
-              <span class="text-xl cursor-pointer hover:opacity-70">🔗</span>
-              <span class="text-xl cursor-pointer hover:opacity-70">✉️</span>
-            </div>
+          <!-- Keyword Boxes -->
+          <div class="flex flex-wrap gap-2.5 mb-8">
+            {% for interests in profile.interests %}
+            <span
+              class="px-4 py-1.5 bg-[#E8DFC5] border border-[#212121]/20 rounded-full text-sm font-medium text-gray-800 transition-transform hover:-translate-y-0.5 cursor-default"
+            >
+              {{ interests }}
+            </span>
+            {% endfor %}
           </div>
 
+          <div class="flex gap-6 items-center pt-1">
+            <span class="font-semibold text-sm tracking-wide text-[#212121]"
+              >@dangvangiang</span
+            >
+            <span class="text-xl cursor-pointer hover:opacity-70 transition"
+              >📷</span
+            >
+            <span class="text-xl cursor-pointer hover:opacity-70 transition"
+              >🔗</span
+            >
+            <span class="text-xl cursor-pointer hover:opacity-70 transition"
+              >✉️</span
+            >
+          </div>
+        </div>
+
+        <div class="lg:w-2/5 w-full flex justify-center lg:justify-end">
           <div
-            class="lg:w-2/5 border-t lg:border-t-0 lg:border-l border-[#212121] flex items-center justify-center bg-white"
+            class="w-full max-w-md rounded-xl overflow-hidden border border-[#212121]/20 bg-white/70"
           >
             <img
               src="{{ profile.portrait }}"
               alt="Profile Picture"
-              class="w-full h-full object-contain min-h-[120px]"
+              class="w-full h-auto max-h-[460px] object-contain mx-auto"
             />
           </div>
         </div>
+      </section>
 
-        <!-- 1. EDUCATION -->
-        <details id="education" class="mb-16 group" open>
-          <summary
-            class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121] list-none select-none"
+      <!-- 1. EDUCATION -->
+      <details id="education" class="mb-16 group" open>
+        <summary
+          class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
+        >
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Education
+          </h2>
+          <svg
+            class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
           >
-            <h2 class="text-3xl font-medium tracking-tight">Education</h2>
-            <svg
-              class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M19 9l-7 7-7-7"
-              ></path>
-            </svg>
-          </summary>
-          <ul class="flex flex-col gap-0 border border-[#212121] mt-6">
-            {% for edu in profile.education %}
-            <li
-              class="p-8 {% if not loop.last %}border-b border-[#212121]{% endif %} hover:bg-[#eae3d7] transition-colors duration-300"
-            >
-              <div
-                class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2 gap-2"
-              >
-                <h3 class="text-2xl font-semibold">{{ edu.degree }}</h3>
-                <span
-                  class="text-sm font-bold uppercase tracking-wider text-gray-500"
-                  >{{ edu.year }}</span
-                >
-              </div>
-              <div class="text-lg font-medium text-gray-800 mb-3"
-                >{{ edu.school }}</div
-              >
-              {% if edu.advisor %}
-              <div
-                class="text-sm font-medium text-gray-700 mb-3 flex items-center gap-2 flex-wrap"
-              >
-                <span>{{ edu.school }}</span>
-                <span
-                  class="px-2.5 py-0.5 bg-[#E8DFC5] border border-[#D1C7AB] rounded-md text-xs text-gray-700 font-normal"
-                >
-                  {{ edu.advisor }}
-                </span>
-              </div>
-              {% endif %}
-              <p class="text-gray-700 leading-relaxed">{{ edu.desc }}</p>
-            </li>
-            {% endfor %}
-          </ul>
-        </details>
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            ></path>
+          </svg>
+        </summary>
 
-        <!-- 2. WORK EXPERIENCE -->
-        <details id="experience" class="mb-16 group" open>
-          <summary
-            class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121] list-none select-none"
+        <div class="flex flex-col gap-5 mt-6">
+          {% for edu in profile.education %}
+          <article
+            class="p-6 sm:p-8 rounded-xl border border-[#212121]/20 border-l-4 border-l-[#212121] bg-[#F5EFE6] hover:bg-[#eae3d7]/80 transition-colors duration-200"
           >
-            <h2 class="text-3xl font-medium tracking-tight">Work Experience</h2>
-            <svg
-              class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M19 9l-7 7-7-7"
-              ></path>
-            </svg>
-          </summary>
-          <ul class="flex flex-col gap-0 border border-[#212121] mt-6">
-            {% for exp in profile.experience %}
-            <li
-              class="p-8 {% if not loop.last %}border-b border-[#212121]{% endif %} hover:bg-[#eae3d7] transition-colors duration-300"
-            >
-              <div
-                class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2 gap-2"
-              >
-                <h3 class="text-2xl font-semibold">{{ exp.title }}</h3>
-                <span
-                  class="text-sm font-bold uppercase tracking-wider text-gray-500"
-                  >{{ exp.year }}</span
-                >
-              </div>
-              <div class="text-lg font-medium text-gray-800 mb-3"
-                >{{ exp.company }}</div
-              >
-              <p class="text-gray-700 leading-relaxed">{{ exp.desc }}</p>
-            </li>
-            {% endfor %}
-          </ul>
-        </details>
-
-        <!-- 3. RESEARCH WORK -->
-        <details id="research" class="mb-16 group" open>
-          <summary
-            class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121] list-none select-none"
-          >
-            <h2 class="text-3xl font-medium tracking-tight">Research Work</h2>
-            <svg
-              class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M19 9l-7 7-7-7"
-              ></path>
-            </svg>
-          </summary>
-          <ul class="flex flex-col gap-0 border border-[#212121] mt-6">
-            {% for res in profile.research %}
-            <li
-              class="p-8 {% if not loop.last %}border-b border-[#212121]{% endif %} hover:bg-[#eae3d7] transition-colors duration-300"
-            >
-              <div
-                class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2 gap-2"
-              >
-                <h3 class="text-2xl font-semibold">{{ res.title }}</h3>
-                <span
-                  class="text-sm font-bold uppercase tracking-wider text-gray-500"
-                  >{{ res.year }}</span
-                >
-              </div>
-              <div class="text-lg font-medium text-gray-800 mb-3"
-                >{{ res.company }}</div
-              >
-              <p class="text-gray-700 leading-relaxed">{{ res.desc }}</p>
-            </li>
-            {% endfor %}
-          </ul>
-        </details>
-
-        <!-- 4. SKILLS & LANGUAGES (Gọn diện tích, không khung viền từng mục) -->
-        <details id="skills" class="mb-20 group" open>
-          <summary
-            class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121] list-none select-none"
-          >
-            <h2 class="text-3xl font-medium tracking-tight"
-              >Skills & Languages</h2
-            >
-            <svg
-              class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M19 9l-7 7-7-7"
-              ></path>
-            </svg>
-          </summary>
-
-          <div class="mt-6 border border-[#212121] divide-y divide-[#212121]">
-            <!-- Hàng 1: Languages -->
             <div
-              class="px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+              class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2 gap-2"
             >
-              <a
-                href="/languages"
-                class="group inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0 hover:opacity-60 transition"
+              <h3 class="text-xl sm:text-2xl font-semibold text-[#212121]">
+                {{ edu.degree }}
+              </h3>
+              <span
+                class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500 shrink-0"
               >
-                <span>Languages</span>
-                <span class="transition-transform group-hover:translate-x-1"
-                  >↗</span
-                >
-              </a>
-              <div
-                class="flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-800 leading-relaxed"
+                {{ edu.year }}
+              </span>
+            </div>
+            <div class="text-base sm:text-lg font-medium text-gray-800 mb-3">
+              {{ edu.school }}
+            </div>
+            {% if edu.advisor %}
+            <div
+              class="text-sm font-medium text-gray-700 mb-3 flex items-center gap-2 flex-wrap"
+            >
+              <span
+                class="px-3 py-1 bg-[#E8DFC5] border border-[#212121]/15 rounded-md text-xs text-gray-800 font-medium"
               >
-                {% for lang in profile.languages %}
-                <span>{{ lang }}</span>
-                {% endfor %}
-              </div>
+                {{ edu.advisor }}
+              </span>
+            </div>
+            {% endif %}
+            <p class="text-gray-700 leading-relaxed">{{ edu.desc }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </details>
+
+      <!-- 2. WORK EXPERIENCE -->
+      <details id="experience" class="mb-16 group" open>
+        <summary
+          class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
+        >
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Work Experience
+          </h2>
+          <svg
+            class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            ></path>
+          </svg>
+        </summary>
+
+        <div class="flex flex-col gap-5 mt-6">
+          {% for exp in profile.experience %}
+          <article
+            class="p-6 sm:p-8 rounded-xl border border-[#212121]/20 border-l-4 border-l-[#212121] bg-[#F5EFE6] hover:bg-[#eae3d7]/80 transition-colors duration-200"
+          >
+            <div
+              class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2 gap-2"
+            >
+              <h3 class="text-xl sm:text-2xl font-semibold text-[#212121]">
+                {{ exp.title }}
+              </h3>
+              <span
+                class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500 shrink-0"
+              >
+                {{ exp.year }}
+              </span>
+            </div>
+            <div class="text-base sm:text-lg font-medium text-gray-800 mb-3">
+              {{ exp.company }}
+            </div>
+            <p class="text-gray-700 leading-relaxed">{{ exp.desc }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </details>
+
+      <!-- 3. RESEARCH WORK -->
+      <details id="research" class="mb-16 group" open>
+        <summary
+          class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
+        >
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Research Work
+          </h2>
+          <svg
+            class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            ></path>
+          </svg>
+        </summary>
+
+        <div class="flex flex-col gap-5 mt-6">
+          {% for res in profile.research %}
+          <article
+            class="p-6 sm:p-8 rounded-xl border border-[#212121]/20 border-l-4 border-l-[#212121] bg-[#F5EFE6] hover:bg-[#eae3d7]/80 transition-colors duration-200"
+          >
+            <!-- 1. Thời gian / Năm -->
+            <div
+              class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5"
+            >
+              {{ res.year }}
             </div>
 
-            <!-- Hàng 2: Professional Skills
-            <div
-              class="px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+            <!-- 2. Tên bài báo -->
+            <h3
+              class="text-lg sm:text-xl font-bold leading-snug text-[#212121] mb-1.5"
             >
-              <h3
-                class="text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0"
-              >
-                Professional Skills
-              </h3>
-              <p class="text-base text-gray-800 leading-relaxed">
-                {{ profile.skills | join(' • ') }}
-              </p>
-            </div> -->
+              {{ res.title }}
+            </h3>
 
-            <!-- Hàng 3: Sports -->
-            <div
-              class="px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+            <!-- 3. Tác giả (tách riêng, tự động nhấn mạnh Dang V.G.) -->
+            {% if res.authors %}
+            <div class="text-sm text-gray-700 mb-2">
+              {{ res.authors | replace('Dang V.G.', '<strong
+                class="text-[#212121] font-semibold"
+                >Dang V.G.</strong
+              >') | safe }}
+            </div>
+            {% endif %}
+
+            <!-- 4. Hội nghị / Đơn vị -->
+            {% if res.company %}
+            <div class="text-sm italic text-gray-600"> {{ res.company }} </div>
+            {% endif %}
+
+            <!-- 5. Mô tả (chỉ hiện khi res.desc không rỗng) -->
+            {% if res.desc %}
+            <p
+              class="mt-3 pt-3 border-t border-[#212121]/15 text-sm text-gray-700 leading-relaxed"
             >
-              <h3
-                class="text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0"
-              >
-                Sports
-              </h3>
+              {{ res.desc }}
+            </p>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </details>
 
-              <div
-                class="flex flex-wrap items-center gap-x-6 gap-y-2 text-base text-gray-800 leading-relaxed"
+      <!-- 4. SKILLS & LANGUAGES -->
+      <details id="skills" class="mb-12 group" open>
+        <summary
+          class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
+        >
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Skills & Languages
+          </h2>
+          <svg
+            class="w-6 h-6 transform transition-transform duration-300 group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            ></path>
+          </svg>
+        </summary>
+
+        <div
+          class="mt-6 rounded-xl border border-[#212121]/20 divide-y divide-[#212121]/15 bg-[#F5EFE6]"
+        >
+          <!-- Hàng 1: Languages -->
+          <div
+            class="px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+          >
+            <a
+              href="/languages"
+              class="group inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0 hover:opacity-60 transition"
+            >
+              <span>Languages</span>
+              <span class="transition-transform group-hover:translate-x-1"
+                >↗</span
               >
-                <div class="relative inline-block">
-                  <span
-                    class="group/badminton inline-block border-b border-dashed border-[#212121] pb-0.5 cursor-pointer"
+            </a>
+            <div
+              class="flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-800 leading-relaxed"
+            >
+              {% for lang in profile.languages %}
+              <span>{{ lang }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Hàng 2: Sports -->
+          <div
+            class="px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+          >
+            <h3
+              class="text-sm font-bold uppercase tracking-wider text-[#212121] sm:w-48 shrink-0"
+            >
+              Sports
+            </h3>
+
+            <div
+              class="flex flex-wrap items-center gap-x-6 gap-y-2 text-base text-gray-800 leading-relaxed"
+            >
+              {% set badminton_list = profile.other_images | default([]) |
+              selectattr("sport_name", "equalto", "Badminton") | list %}
+              <div class="relative inline-block">
+                <span
+                  class="group/badminton inline-block border-b border-dashed border-[#212121] pb-0.5 cursor-pointer"
+                >
+                  🏸 Badminton {% if badminton_list and badminton_list[0].images
+                  %}
+                  <div
+                    class="hidden group-hover/badminton:inline-flex items-center gap-3 p-3.5 rounded-lg border border-[#212121] bg-[#F5EFE6] shadow-2xl absolute bottom-full left-0 mb-3 z-30 w-max max-w-[90vw] overflow-x-auto cursor-default"
                   >
-                    🏸 Badminton
+                    {% for img in badminton_list[0].images %}
+                    <img
+                      src="{{ img.url }}"
+                      alt="{{ img.name }}"
+                      title="{{ img.name }}"
+                      class="h-48 w-auto max-w-[360px] shrink-0 object-contain border border-[#212121] bg-white"
+                    />
+                    {% endfor %}
+                  </div>
+                  {% endif %}
+                </span>
+              </div>
 
-                    <!-- Tự co giãn độ dài theo số lượng ảnh -->
-                    <div
-                      class="hidden group-hover/badminton:inline-flex items-center gap-3 p-3.5 border border-[#212121] bg-[#F5EFE6] shadow-2xl absolute bottom-full left-0 sm:-left-64 mb-3 z-30 w-max max-w-[90vw] overflow-x-auto cursor-default"
-                    >
-                      <img
-                        src="/static/images/sports/badminton_1.jpg"
-                        alt="Badminton 1"
-                        class="w-48 h-48 shrink-0 object-cover border border-[#212121]"
-                      />
-                      <img
-                        src="/static/images/sports/badminton_2.jpg"
-                        alt="Badminton 2"
-                        class="w-48 h-48 shrink-0 object-cover border border-[#212121]"
-                      />
-                      <!-- Thêm hoặc xóa thẻ <img> tùy ý, khung sẽ tự co giãn theo -->
-                    </div>
-                  </span>
-                </div>
-
-                <span>🏓 Table Tennis</span>
+              {% set table_tennis_list = profile.other_images | default([]) |
+              selectattr("sport_name", "equalto", "Table Tennis") | list %}
+              <div class="relative inline-block">
+                <span
+                  class="group/tt inline-block {% if table_tennis_list and table_tennis_list[0].images %}border-b border-dashed border-[#212121] pb-0.5 cursor-pointer{% endif %}"
+                >
+                  🏓 Table Tennis {% if table_tennis_list and
+                  table_tennis_list[0].images %}
+                  <div
+                    class="hidden group-hover/tt:inline-flex items-center gap-3 p-3.5 rounded-lg border border-[#212121] bg-[#F5EFE6] shadow-2xl absolute bottom-full left-0 mb-3 z-30 w-max max-w-[90vw] overflow-x-auto cursor-default"
+                  >
+                    {% for img in table_tennis_list[0].images %}
+                    <img
+                      src="{{ img.url }}"
+                      alt="{{ img.name }}"
+                      title="{{ img.name }}"
+                      class="h-48 w-auto max-w-[360px] shrink-0 object-contain border border-[#212121] bg-white"
+                    />
+                    {% endfor %}
+                  </div>
+                  {% endif %}
+                </span>
               </div>
             </div>
           </div>
-        </details>
-        <div class="h-20"></div>
-      </div>
+        </div>
+      </details>
     </main>
 
     <!-- JavaScript for Sidebar Menu -->
