@@ -163,7 +163,7 @@
       </section>
 
       <!-- 1. EDUCATION -->
-      <details id="education" class="mb-16 group" open>
+      <details id="education" class="mb-16 group">
         <summary
           class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
         >
@@ -223,7 +223,7 @@
       </details>
 
       <!-- 2. WORK EXPERIENCE -->
-      <details id="experience" class="mb-16 group" open>
+      <details id="experience" class="mb-16 group">
         <summary
           class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
         >
@@ -272,7 +272,7 @@
       </details>
 
       <!-- 3. RESEARCH WORK -->
-      <details id="research" class="mb-16 group" open>
+      <details id="research" class="mb-16 group">
         <summary
           class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
         >
@@ -342,7 +342,7 @@
       </details>
 
       <!-- 4. SKILLS & LANGUAGES -->
-      <details id="skills" class="mb-12 group" open>
+      <details id="skills" class="mb-12 group">
         <summary
           class="flex justify-between items-center cursor-pointer pb-4 border-b border-[#212121]/25 list-none select-none"
         >
@@ -486,6 +486,19 @@
       navLinks.forEach((link) =>
         link.addEventListener("click", () => {
           if (isNavOpen) toggleNav();
+        }),
+      );
+
+      navLinks.forEach((link) =>
+        link.addEventListener("click", () => {
+          if (isNavOpen) toggleNav();
+          const targetId = link.getAttribute("href");
+          if (targetId && targetId.startsWith("#")) {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl && targetEl.tagName === "DETAILS") {
+              targetEl.open = true;
+            }
+          }
         }),
       );
     </script>
